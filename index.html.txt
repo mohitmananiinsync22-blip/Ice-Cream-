@@ -1,0 +1,323 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>ice-cream-date · GitHub</title>
+
+  <style>
+
+    body {
+
+      margin: 0;
+
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+      background-color: #0d1117;
+
+      color: #c9d1d9;
+
+    }
+
+
+
+    /* Top GitHub-like navbar */
+
+    .navbar {
+
+      background-color: #161b22;
+
+      padding: 10px 20px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 15px;
+
+      border-bottom: 1px solid #30363d;
+
+    }
+
+
+
+    .logo {
+
+      font-weight: bold;
+
+      font-size: 18px;
+
+    }
+
+
+
+    .search {
+
+      flex: 1;
+
+    }
+
+
+
+    .search input {
+
+      width: 100%;
+
+      padding: 6px 10px;
+
+      background: #0d1117;
+
+      border: 1px solid #30363d;
+
+      border-radius: 6px;
+
+      color: white;
+
+    }
+
+
+
+    /* Repo header */
+
+    .repo-header {
+
+      padding: 20px;
+
+      border-bottom: 1px solid #30363d;
+
+    }
+
+
+
+    .repo-title {
+
+      font-size: 20px;
+
+      font-weight: 600;
+
+    }
+
+
+
+    .repo-title span {
+
+      color: #58a6ff;
+
+    }
+
+
+
+    /* Main content */
+
+    .container {
+
+      padding: 40px;
+
+      text-align: center;
+
+    }
+
+
+
+    .box {
+
+      border: 1px solid #30363d;
+
+      border-radius: 6px;
+
+      padding: 40px;
+
+      display: inline-block;
+
+      background-color: #161b22;
+
+    }
+
+
+
+    h1 {
+
+      margin-bottom: 30px;
+
+    }
+
+
+
+    button {
+
+      padding: 10px 20px;
+
+      border-radius: 6px;
+
+      border: 1px solid #30363d;
+
+      cursor: pointer;
+
+      margin: 10px;
+
+      font-size: 14px;
+
+      position: relative;
+
+    }
+
+
+
+    #yesBtn {
+
+      background-color: #238636;
+
+      color: white;
+
+    }
+
+
+
+    #noBtn {
+
+      background-color: #da3633;
+
+      color: white;
+
+      position: absolute;
+
+    }
+
+
+
+    .footer {
+
+      margin-top: 40px;
+
+      font-size: 12px;
+
+      color: #8b949e;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+
+
+<div class="navbar">
+
+  <div class="logo">GitHub</div>
+
+  <div class="search">
+
+    <input type="text" placeholder="Search or jump to...">
+
+  </div>
+
+</div>
+
+
+
+<div class="repo-header">
+
+  <div class="repo-title">
+
+    <span>mohit</span> / ice-cream-date 🍦
+
+  </div>
+
+</div>
+
+
+
+<div class="container">
+
+  <div class="box">
+
+    <h1>Let’s go for ice cream 🌹?</h1>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes</button>
+
+    <button id="noBtn">No</button>
+
+  </div>
+
+
+
+  <div class="footer">
+
+    README.md · Interactive proposal
+
+  </div>
+
+</div>
+
+
+
+<script>
+
+  const noBtn = document.getElementById("noBtn");
+
+
+
+  document.addEventListener("mousemove", function(e) {
+
+    const rect = noBtn.getBoundingClientRect();
+
+    const distance = Math.hypot(
+
+      e.clientX - (rect.left + rect.width / 2),
+
+      e.clientY - (rect.top + rect.height / 2)
+
+    );
+
+
+
+    if (distance < 100) {
+
+      const x = Math.random() * (window.innerWidth - 100);
+
+      const y = Math.random() * (window.innerHeight - 50);
+
+
+
+      noBtn.style.left = x + "px";
+
+      noBtn.style.top = y + "px";
+
+    }
+
+  });
+
+
+
+  function yesClicked() {
+
+    document.body.innerHTML = `
+
+      <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#0d1117;color:white;font-size:24px;">
+
+        🎉 Ice cream date confirmed! 🍦❤️
+
+      </div>
+
+    `;
+
+  }
+
+</script>
+
+
+
+</body>
+
+</html>
